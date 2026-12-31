@@ -168,3 +168,7 @@ dialog .btn.go{justify-self:stretch}dialog .chip.bl{min-height:44px;padding-righ
 @media(min-width:1040px){.gwrap:not(.none){grid-template-columns:300px minmax(0,1fr) 380px}.gdet{grid-column:auto}}
 .quick{padding:10px 0 18px}.objs:empty{display:none}.rew{display:grid;gap:8px;margin:8px 0 20px;max-width:460px}.rew div{display:flex;align-items:center;gap:8px}.rew .fl{height:44px;width:24px;flex:none}
 button.promise{display:block;text-align:left}dialog ol{margin:0;padding-left:20px;display:grid;gap:6px}
+/* water */
+.water{margin-top:34px}.wrow{display:flex;gap:24px;align-items:center;margin-top:12px}.wrow>div{flex:1;min-width:0}.gl{width:112px;flex:none}.gl svg{width:100%;display:block}.water .num{font-family:var(--serif);font-size:42px;line-height:1.05}.water .row{flex-wrap:wrap}
+.wk7{display:flex;gap:6px;height:34px;margin:12px 0 14px;max-width:210px}.wk7 span{flex:1;border-radius:4px;background:#ffffff1c;display:flex;align-items:flex-end;overflow:hidden}.wk7 i{width:100%;background:#6fb7ff;border-radius:4px}.wk7 .full i{background:#ffc757}
+.sip{display:flex;align-items:center;gap:12px;margin:0 0 24px}.sip p{flex:1}.gs{width:30px;flex:none}.gs svg{width:100%;display:block}
