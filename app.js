@@ -108,7 +108,7 @@ R.lake=()=>{const y=day(),g=y.good||[];
 
 /* goals: one flower, a petal per goal, filling as its steps are done; the chosen goal opens as a breakdown with its own mountain */
 let gsel=null;
-const gcol=()=>{const used=new Set,out={},cs=Object.values(AREAS).map(a=>a.c);all('goals').forEach(g=>{let c=AREAS[g.area].c;if(used.has(c))c=cs.find(x=>!used.has(x))||c;used.add(c);out[g.id]=c});return out};
+const gcol=()=>{const used=new Set,out={},cs=[...Object.values(AREAS).map(a=>a.c),'#5fd0f5','#c5e86c','#e3c1ff','#ffb08a','#5f8dff','#f7f0b0','#d98cff','#4fd18b'];all('goals').forEach(g=>{let c=AREAS[g.area].c;if(used.has(c))c=cs.find(x=>!used.has(x))||c;used.add(c);out[g.id]=c});return out};
 const gfrac=g=>{const s=g.steps||[];return s.length?s.filter(x=>x.d).length/s.length:0};
 const nxt=g=>{let b=-1;(g.steps||[]).forEach((x,i)=>{if(!x.d&&(b<0||(x.m||'9')<(g.steps[b].m||'9')))b=i});return b};
 /* a goal can hold sub-goals; a sub-goal can be one of the year's stars, and its last step lights that star */
@@ -127,7 +127,7 @@ const goalSteps=(g,id,nx)=>{const s=g.steps||[],subs=g.subs||[],op=id in gop?gop
 R.peaks=()=>{const gs=all('goals'),col=gcol();if(!D.goals[gsel])gsel=(gs.find(g=>gfrac(g)<1)||gs[0])?.id;const g=D.goals[gsel],s=g?.steps||[],nx=g?nxt(g):-1,ms=s.map(x=>x.m).filter(Boolean).sort(),cost=s.reduce((a,x)=>a+(+x.c||0),0),all2=gs.flatMap(g=>g.steps||[]);
   $('#peaks').innerHTML=`<div class="in"><div class="row sp"><h2>Goals <i>for ${YR()}</i></h2><button class="btn" data-act="newgoal">${ic('plus').replace('<svg','<svg width="18"')}New goal</button></div><p class="lead">${gs.length?'Each petal fills as you finish its steps. Pick one to see what’s next.':'Every goal is a petal. Break it into small steps and it fills with colour as you go.'}</p>
   <div class="gwrap ${gs.length?'':'none'}"><div class="gleft">${goalFlower(gs,col)}${gs.length?`<p class="soft sm">${all2.filter(x=>x.d).length} of ${all2.length} steps finished</p>`:`<button class="btn go" data-act="newgoal">Plant the first goal</button>`}</div>
-  ${gs.length?`<div class="glist">${gs.map(x=>{const n=x.steps?.[nxt(x)];return`<button class="${x.id==gsel?'on':''}" data-act="gsel" data-id="${x.id}" style="--c:${col[x.id]}" aria-pressed="${x.id==gsel}"><i></i><span><b>${esc(x.t)}</b><small>${n?esc(n.t):(x.steps||[]).length?'Finished':'No steps yet'}</small></span><em>${Math.round(gfrac(x)*100)}%</em></button>`}).join('')}</div>
+  ${gs.length?`<div class="glist ${gs.length>8?'many':''}">${gs.map(x=>{const n=x.steps?.[nxt(x)];return`<button class="${x.id==gsel?'on':''}" data-act="gsel" data-id="${x.id}" style="--c:${col[x.id]}" aria-pressed="${x.id==gsel}"><i></i><span><b>${esc(x.t)}</b><small>${n?esc(n.t):(x.steps||[]).length?'Finished':'No steps yet'}</small></span><em>${Math.round(gfrac(x)*100)}%</em></button>`}).join('')}</div>
   <div class="gdet" id="gdet" style="--c:${col[gsel]}">${goalPeak(g,col[gsel])}<div class="row sp" style="flex-wrap:nowrap;align-items:flex-start"><div><h3>${esc(g.t)}</h3><p class="soft sm">${[AREAS[g.area].n,ms.length?(ms[0]==ms.at(-1)?mon(ms[0]):mon(ms[0])+' to '+mon(ms.at(-1))):'',cost?'about '+cash(cost):''].filter(Boolean).join(', ')}</p>${g.why?`<p class="sm" style="margin-top:4px">${esc(g.why)}</p>`:''}</div><button class="btn sml" data-act="goal" data-id="${gsel}">Edit</button></div>
     ${goalSteps(g,gsel,nx)}
     ${nx>=0?`<button class="btn go" data-act="usebig" data-id="${gsel}" data-i="${nx}" style="white-space:normal;padding-block:8px">Put “${esc(s[nx].t)}” on today</button>`:''}</div>`:''}</div></div>`};
